@@ -1,43 +1,45 @@
 # Captura
 
-**Captura** es un capturador de pantalla de código abierto para Windows. Sirve para tomar recortes rápidos, anotarlos y pegarlos en otras aplicaciones o guardarlos como PNG. Está escrito en C++20 con Win32, Direct2D, DirectComposition y GDI+.
+English | [Español](README.es.md)
 
-Se puede usar para compartir una parte de la pantalla, guardar imágenes de un video, documentar errores o marcar detalles con el editor. El código está disponible para adaptar el selector, el editor y los atajos a tus preferencias.
+**Captura** is an open-source screen capture tool for Windows. It lets you quickly capture an area of the screen, annotate it, and paste it into other applications or save it as a PNG. It is written in C++20 using Win32, Direct2D, DirectComposition, and GDI+.
 
-## Por qué nació el proyecto
+Use it to share part of your screen, save frames from a video, document bugs, or mark details in the editor. The source is available so you can customize the selector, editor, and shortcuts to your liking.
 
-Al intentar tomar varias capturas seguidas de la misma pestaña del navegador, encontré un problema con el capturador nativo de Windows, ya que me permitía tomar una captura, pero si a los segundos quería tomar otra, el capturador no se activaba o no respondía. Para que volviera a capturar, debía cambiar de pestaña y volver a la anterior.
+## Why I made it
 
-Esto me pasaba, por ejemplo, al sacar screenshots de distintos momentos de un video de YouTube. Por eso creé mi propio capturador, que fui mejorando con un editor, soporte para varios monitores y optimizaciones de rendimiento. No soy programador, lo hice con ayuda de IA.
+When I tried to take several screenshots in a row from the same browser tab, I ran into a problem with the native Windows capture tool. I could take one screenshot, but if I tried to take another a few seconds later, the tool would not activate or respond. To make it work again, I had to switch tabs and then return to the previous one.
 
-Captura está pensado para facilitar las capturas consecutivas. No he determinado la causa del fallo, pero me ocurría en varios equipos.
+This happened to me while taking screenshots of different moments in a YouTube video. That is why I made my own capture tool and gradually improved it with an editor, support for multiple monitors, and performance optimizations. I am not a programmer. I made it with the help of AI.
 
-## Funciones
+Captura is designed to make consecutive captures easier. I have not determined what caused the Windows issue, but I experienced it on several computers.
 
-- Recortes rectangulares, libres, de ventana, de una pantalla o de todo el escritorio.
-- Editor con lápiz suavizado, resaltador, flechas, rectángulos, círculos y deshacer.
-- Copia al portapapeles y guardado PNG en `Imágenes\Capturas`.
-- Con el guardado activado, se puede pegar el PNG como archivo en el escritorio con `Ctrl + V`.
-- Icono en la bandeja para abrir la carpeta, activar o desactivar el guardado y salir.
+## Features
 
-## Compilar
+- Rectangular, freeform, window, single-monitor, and full-desktop captures.
+- Editor with a smoothed pen, highlighter, arrows, rectangles, circles, and undo.
+- Clipboard copying and PNG saving to `Pictures\Capturas`.
+- With file saving enabled, you can paste the PNG as a file on the desktop using `Ctrl + V`.
+- A system tray icon to open the capture folder, toggle saving, and quit.
 
-Requisitos: Windows 11 x64, Visual Studio o Visual Studio Build Tools con **Desarrollo para el escritorio con C++**, y un Windows SDK reciente.
+## Build
 
-1. Clona o descarga el repositorio.
-2. Ejecuta `build.cmd` desde el directorio del proyecto.
-3. Abre `build\captura.exe`.
+Requirements are Windows 11 x64, Visual Studio or Visual Studio Build Tools with **Desktop development with C++**, and a recent Windows SDK.
 
-El script localiza las herramientas de Visual Studio con `vswhere`. El ejecutable se genera localmente y no requiere privilegios de administrador.
+1. Clone or download the repository.
+2. Run `build.cmd` from the project directory.
+3. Open `build\captura.exe`.
 
-## Atajos
+The script locates the Visual Studio tools using `vswhere`. The executable is built locally and does not require administrator privileges.
 
-Mientras Captura está abierto, `Win + Shift + S` abre su selector. Un gancho de teclado intercepta esa combinación en la sesión actual. Si no puede instalarse, la aplicación intenta usar `Ctrl + Shift + F12` como alternativa. Al salir, Windows vuelve a gestionar su atajo. Algunas aplicaciones elevadas pueden impedir la interceptación.
+## Shortcuts
 
-Para iniciar automáticamente con Windows, ejecuta `startup.ps1 -Action Install` desde PowerShell. Para quitar el acceso directo, usa `startup.ps1 -Action Remove`. La aplicación no se añade al inicio automáticamente.
+While Captura is running, `Win + Shift + S` opens its selector. A keyboard hook intercepts that combination in the current session. If the hook cannot be installed, the app tries `Ctrl + Shift + F12` as a fallback. When Captura exits, Windows handles its shortcut again. Some elevated applications may prevent interception.
 
-## Desarrollo
+To start Captura automatically with Windows, run `startup.ps1 -Action Install` from PowerShell. To remove the shortcut, use `startup.ps1 -Action Remove`. Captura does not add itself to startup automatically.
 
-El código principal está en `src/captura.cpp`. `app.manifest` define el nivel de ejecución. El selector toma una copia de la pantalla al activar una captura. Las imágenes se guardan localmente según la configuración de la bandeja.
+## Development
 
-Puedes modificar el código y redistribuirlo bajo la licencia MIT. Consulta [LICENSE](LICENSE).
+The main source is in `src/captura.cpp`. `app.manifest` sets the execution level. The selector takes a copy of the screen when a capture is activated. Images are saved locally according to the system tray setting.
+
+You can modify and redistribute the code under the MIT license. See [LICENSE](LICENSE).
