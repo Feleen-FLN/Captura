@@ -1,6 +1,16 @@
 # Captura
 
-Capturador de pantalla nativo para Windows, escrito en C++20 con Win32, Direct2D, DirectComposition y GDI+. Permite adaptar el selector, el editor y los atajos desde el código.
+**Captura** es un capturador de pantalla de código abierto para Windows. Sirve para tomar recortes rápidos, anotarlos y pegarlos en otras aplicaciones o guardarlos como PNG. Está escrito en C++20 con Win32, Direct2D, DirectComposition y GDI+.
+
+Se puede usar para compartir una parte de la pantalla, guardar imágenes de un video, documentar errores o marcar detalles con el editor. El código está disponible para adaptar el selector, el editor y los atajos a tus preferencias.
+
+## Por qué nació el proyecto
+
+Al intentar tomar varias capturas seguidas de una misma pestaña del navegador, el creador encontró un problema con el recortador de Windows. Podía hacer una captura y, unos segundos después, intentar tomar otra de la misma pestaña sin que el recortador respondiera. Para volver a capturar tenía que cambiar de pestaña y regresar a la anterior.
+
+Esto le ocurría, por ejemplo, al sacar imágenes de distintos momentos de un video de YouTube. Para evitar ese paso extra creó su propio capturador, que fue mejorando con un editor, soporte para varios monitores y optimizaciones de rendimiento.
+
+Captura está pensado para facilitar las capturas consecutivas. El comportamiento descrito corresponde a la experiencia del creador; no se ha determinado la causa del fallo del recortador de Windows ni se garantiza que ocurra en todos los equipos.
 
 ## Funciones
 
