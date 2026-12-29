@@ -6,11 +6,11 @@ Se puede usar para compartir una parte de la pantalla, guardar imágenes de un v
 
 ## Por qué nació el proyecto
 
-Al intentar tomar varias capturas seguidas de una misma pestaña del navegador, encontré un problema con el recortador de Windows. Podía hacer una captura y, unos segundos después, intentar tomar otra de la misma pestaña sin que el recortador respondiera. Para volver a capturar tenía que cambiar de pestaña y regresar a la anterior.
+Al intentar tomar varias capturas seguidas de la misma pestaña del navegador, encontré un problema con el capturador nativo de Windows, ya que me permitía tomar una captura, pero si a los segundos quería tomar otra, el capturador no se activaba o no respondía. Para que volviera a capturar, debía cambiar de pestaña y volver a la anterior.
 
-Esto me ocurría, por ejemplo, al sacar imágenes de distintos momentos de un video de YouTube. Para evitar ese paso extra creé mi propio capturador, que fui mejorando con un editor, soporte para varios monitores y optimizaciones de rendimiento.
+Esto me pasaba, por ejemplo, al sacar screenshots de distintos momentos de un video de YouTube. Por eso creé mi propio capturador, que fui mejorando con un editor, soporte para varios monitores y optimizaciones de rendimiento. No soy programador, lo hice con ayuda de IA.
 
-Captura está pensado para facilitar las capturas consecutivas. Este fue mi problema al usar el recortador de Windows. No he determinado la causa del fallo y puede que no ocurra en todos los equipos.
+Captura está pensado para facilitar las capturas consecutivas. No he determinado la causa del fallo, pero me ocurría en varios equipos.
 
 ## Funciones
 
